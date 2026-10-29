@@ -137,6 +137,7 @@ android_library {
         "LineagePreferenceLib",
 
         // Axion dependencies
+        "androidx.dynamicanimation_dynamicanimation",
         "ax_compose",
         "ax_deviceinfo",
         "ax_easteregg",
