@@ -278,6 +278,12 @@
             settings:controller="com.android.settings.display.BlurSettingsPreferenceController" />
 
         <Preference
+            android:key="scroll_bounce"
+            android:title="@string/settings_scroll_bounce_title"
+            android:summary="@string/settings_scroll_bounce_summary"
+            android:fragment="com.android.settings.display.ScrollBounceSettings" />
+
+        <Preference
             android:key="vehicle_motion_cues"
             android:title="@string/vehicle_motion_cues_title"
             android:summary="@string/vehicle_motion_cues_summary"
