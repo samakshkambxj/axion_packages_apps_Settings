@@ -40,11 +40,11 @@ class BlurSettingsPreferenceController(
             val radiusPct = Settings.Secure.getFloat(
                 mContext.contentResolver,
                 KEY_SYSTEM_BLUR_RADIUS_PCT,
-                MAX_BLUR_RADIUS_PCT
+                DEFAULT_BLUR_RADIUS_PCT
             )
             val percent = radiusPct.takeIf { it.isFinite() }
                 ?.coerceIn(MIN_BLUR_RADIUS_PCT, MAX_BLUR_RADIUS_PCT)
-                ?: MAX_BLUR_RADIUS_PCT
+                ?: DEFAULT_BLUR_RADIUS_PCT
             return "On (${percent.roundToInt()}%)"
         }
         return "Off"
@@ -53,6 +53,8 @@ class BlurSettingsPreferenceController(
     companion object {
         private const val KEY_SYSTEM_BLUR_RADIUS_PCT = "system_blur_radius_pct"
         private const val MIN_BLUR_RADIUS_PCT = 0f
-        private const val MAX_BLUR_RADIUS_PCT = 100f
+        private const val BASE_BLUR_RADIUS_PCT = 100f
+        private const val MAX_BLUR_RADIUS_PCT = 200f
+        private const val DEFAULT_BLUR_RADIUS_PCT = BASE_BLUR_RADIUS_PCT
     }
 }

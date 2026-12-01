@@ -117,10 +117,10 @@ class BlurSettings : Fragment() {
                 Settings.Secure.getFloat(
                     cr,
                     KEY_SYSTEM_BLUR_RADIUS_PCT,
-                    MAX_BLUR_RADIUS_PCT,
+                    DEFAULT_BLUR_RADIUS_PCT,
                 ).takeIf { it.isFinite() }
                     ?.coerceIn(MIN_BLUR_RADIUS_PCT, MAX_BLUR_RADIUS_PCT)
-                    ?: MAX_BLUR_RADIUS_PCT
+                    ?: DEFAULT_BLUR_RADIUS_PCT
             )
         }
 
@@ -221,7 +221,7 @@ class BlurSettings : Fragment() {
                                 .fillMaxSize()
                                 .blur(
                                     (MAX_PREVIEW_BLUR_RADIUS_DP * radiusPct /
-                                        MAX_BLUR_RADIUS_PCT).dp
+                                        BASE_BLUR_RADIUS_PCT).dp
                                 )
                         )
 
@@ -457,9 +457,17 @@ class BlurSettings : Fragment() {
     companion object {
         private const val KEY_SYSTEM_BLUR_RADIUS_PCT = "system_blur_radius_pct"
         private const val MIN_BLUR_RADIUS_PCT = 0f
-        private const val MAX_BLUR_RADIUS_PCT = 100f
-        private const val BLUR_RADIUS_PCT_STEPS = 99
-        private const val MAX_PREVIEW_BLUR_RADIUS_DP = 34f
+        private const val BASE_BLUR_RADIUS_PCT = 100f
+        private const val MAX_BLUR_RADIUS_PCT = 200f
+        private const val DEFAULT_BLUR_RADIUS_PCT = BASE_BLUR_RADIUS_PCT
+        private const val BLUR_RADIUS_PCT_STEPS = 199
+
+        /**
+         * Preview blur at [BASE_BLUR_RADIUS_PCT], i.e. the 120 px base radius over a 1080 px wide
+         * screen, scaled to the 152 dp wide preview phone. 200% doubles it, so the preview keeps
+         * tracking the real radius across the whole range.
+         */
+        private const val MAX_PREVIEW_BLUR_RADIUS_DP = 17f
     }
 
 }
