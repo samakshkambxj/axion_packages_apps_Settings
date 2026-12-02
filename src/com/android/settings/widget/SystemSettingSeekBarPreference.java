@@ -64,8 +64,8 @@ public class SystemSettingSeekBarPreference extends SeekBarPreference {
     }
 
     @Override
-    protected void persistInt(int value) {
-        Settings.System.putIntForUser(getContext().getContentResolver(), getKey(), value,
+    protected boolean persistInt(int value) {
+        return Settings.System.putIntForUser(getContext().getContentResolver(), getKey(), value,
                 UserHandle.USER_CURRENT);
     }
 }
